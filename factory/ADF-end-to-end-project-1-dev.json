@@ -1,0 +1,16 @@
+{
+	"name": "ADF-end-to-end-project-1-dev",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "902052f3-d767-4d2a-b618-46785dd95e4f",
+		"tenantId": "ded1da93-3270-451f-bd4d-9b63d6aedac6"
+	}
+}
