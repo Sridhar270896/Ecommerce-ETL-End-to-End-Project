@@ -1,0 +1,376 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "ADF-end-to-end-project-1-dev"
+		},
+		"LS_AzureSqlDB_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_AzureSqlDB'"
+		},
+		"LS_AzureSqlTable1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_AzureSqlTable1'"
+		},
+		"LS_COPY_CSV_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_COPY_CSV'"
+		},
+		"LS_CPY_CSV_Parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_CPY_CSV_Parquet'"
+		},
+		"LS_EXCEL_Parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_EXCEL_Parquet'"
+		},
+		"LS_Excel_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_Excel'"
+		},
+		"LS_JSON_Parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_JSON_Parquet'"
+		},
+		"LS_Json1_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_Json1'"
+		},
+		"LS_REST_Parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_REST_Parquet'"
+		},
+		"LS_SFTP_Parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SFTP_Parquet'"
+		},
+		"LS_SFTP_SINK_PARQUET_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SFTP_SINK_PARQUET'"
+		},
+		"LS_SQL_Parquet_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'LS_SQL_Parquet'"
+		},
+		"LS_SnowflakeTable_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SnowflakeTable'"
+		},
+		"LS_SqlServer_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SqlServer'"
+		},
+		"LS_SqlServerTable_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'LS_SqlServerTable'"
+		},
+		"LS_AzureSqlDB_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sql-srvr-end-to-end-project-dev.database.windows.net"
+		},
+		"LS_AzureSqlDB_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-end-to-end-project-dev"
+		},
+		"LS_AzureSqlDB_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Sridhar2708"
+		},
+		"LS_AzureSqlTable1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "sql-srvr-end-to-end-project-dev.database.windows.net"
+		},
+		"LS_AzureSqlTable1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-end-to-end-project-dev"
+		},
+		"LS_AzureSqlTable1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Sridhar2708"
+		},
+		"LS_COPY_CSV_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_CPY_CSV_Parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_EXCEL_Parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_Excel_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_JSON_Parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsendtoendproject.dfs.core.windows.net/"
+		},
+		"LS_Json1_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_REST_Parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsendtoendproject.dfs.core.windows.net/"
+		},
+		"LS_RestResource_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://retoolapi.dev/WNDyhS/data"
+		},
+		"LS_SFTP_Parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_SFTP_SINK_PARQUET_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_SQL_Parquet_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_SnowflakeTable_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "DBAZURESNOW"
+		},
+		"LS_SnowflakeTable_properties_typeProperties_host": {
+			"type": "string",
+			"defaultValue": "SSAASTS-RL79898.snowflakecomputing.com"
+		},
+		"LS_Snowflake_Parquet_sasUri": {
+			"type": "secureString",
+			"metadata": "Secure string for 'sasUri' of 'LS_Snowflake_Parquet'"
+		},
+		"LS_SqlServer_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "SRIDHAR\\SQLEXPRESS01"
+		},
+		"LS_SqlServer_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "END_TO_END_PROJECT"
+		},
+		"LS_SqlServer_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Sridhar2708"
+		},
+		"LS_SqlServerTable_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "SRIDHAR\\SQLEXPRESS01"
+		},
+		"LS_SqlServerTable_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "END_TO_END_PROJECT"
+		},
+		"LS_SqlServerTable_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "Sridhar2708"
+		},
+		"Tr_sample_csv_properties_PL1_MASTER_parameters_Trigger": {
+			"type": "string",
+			"defaultValue": "Tr_sample_csv"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "ADF-end-to-end-project-1-dev_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_AzureSqlDB_password": {
+						"value": "[parameters('LS_AzureSqlDB_password')]"
+					},
+					"LS_AzureSqlTable1_password": {
+						"value": "[parameters('LS_AzureSqlTable1_password')]"
+					},
+					"LS_COPY_CSV_accountKey": {
+						"value": "[parameters('LS_COPY_CSV_accountKey')]"
+					},
+					"LS_CPY_CSV_Parquet_accountKey": {
+						"value": "[parameters('LS_CPY_CSV_Parquet_accountKey')]"
+					},
+					"LS_EXCEL_Parquet_accountKey": {
+						"value": "[parameters('LS_EXCEL_Parquet_accountKey')]"
+					},
+					"LS_Excel_accountKey": {
+						"value": "[parameters('LS_Excel_accountKey')]"
+					},
+					"LS_JSON_Parquet_accountKey": {
+						"value": "[parameters('LS_JSON_Parquet_accountKey')]"
+					},
+					"LS_Json1_accountKey": {
+						"value": "[parameters('LS_Json1_accountKey')]"
+					},
+					"LS_REST_Parquet_accountKey": {
+						"value": "[parameters('LS_REST_Parquet_accountKey')]"
+					},
+					"LS_SFTP_Parquet_accountKey": {
+						"value": "[parameters('LS_SFTP_Parquet_accountKey')]"
+					},
+					"LS_SFTP_SINK_PARQUET_accountKey": {
+						"value": "[parameters('LS_SFTP_SINK_PARQUET_accountKey')]"
+					},
+					"LS_SQL_Parquet_accountKey": {
+						"value": "[parameters('LS_SQL_Parquet_accountKey')]"
+					},
+					"LS_SnowflakeTable_password": {
+						"value": "[parameters('LS_SnowflakeTable_password')]"
+					},
+					"LS_AzureSqlDB_properties_typeProperties_server": {
+						"value": "[parameters('LS_AzureSqlDB_properties_typeProperties_server')]"
+					},
+					"LS_AzureSqlDB_properties_typeProperties_database": {
+						"value": "[parameters('LS_AzureSqlDB_properties_typeProperties_database')]"
+					},
+					"LS_AzureSqlDB_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AzureSqlDB_properties_typeProperties_userName')]"
+					},
+					"LS_AzureSqlTable1_properties_typeProperties_server": {
+						"value": "[parameters('LS_AzureSqlTable1_properties_typeProperties_server')]"
+					},
+					"LS_AzureSqlTable1_properties_typeProperties_database": {
+						"value": "[parameters('LS_AzureSqlTable1_properties_typeProperties_database')]"
+					},
+					"LS_AzureSqlTable1_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AzureSqlTable1_properties_typeProperties_userName')]"
+					},
+					"LS_COPY_CSV_properties_typeProperties_url": {
+						"value": "[parameters('LS_COPY_CSV_properties_typeProperties_url')]"
+					},
+					"LS_CPY_CSV_Parquet_properties_typeProperties_url": {
+						"value": "[parameters('LS_CPY_CSV_Parquet_properties_typeProperties_url')]"
+					},
+					"LS_EXCEL_Parquet_properties_typeProperties_url": {
+						"value": "[parameters('LS_EXCEL_Parquet_properties_typeProperties_url')]"
+					},
+					"LS_Excel_properties_typeProperties_url": {
+						"value": "[parameters('LS_Excel_properties_typeProperties_url')]"
+					},
+					"LS_JSON_Parquet_properties_typeProperties_url": {
+						"value": "[parameters('LS_JSON_Parquet_properties_typeProperties_url')]"
+					},
+					"LS_Json1_properties_typeProperties_url": {
+						"value": "[parameters('LS_Json1_properties_typeProperties_url')]"
+					},
+					"LS_REST_Parquet_properties_typeProperties_url": {
+						"value": "[parameters('LS_REST_Parquet_properties_typeProperties_url')]"
+					},
+					"LS_RestResource_properties_typeProperties_url": {
+						"value": "[parameters('LS_RestResource_properties_typeProperties_url')]"
+					},
+					"LS_SFTP_Parquet_properties_typeProperties_url": {
+						"value": "[parameters('LS_SFTP_Parquet_properties_typeProperties_url')]"
+					},
+					"LS_SFTP_SINK_PARQUET_properties_typeProperties_url": {
+						"value": "[parameters('LS_SFTP_SINK_PARQUET_properties_typeProperties_url')]"
+					},
+					"LS_SQL_Parquet_properties_typeProperties_url": {
+						"value": "[parameters('LS_SQL_Parquet_properties_typeProperties_url')]"
+					},
+					"LS_SnowflakeTable_properties_typeProperties_database": {
+						"value": "[parameters('LS_SnowflakeTable_properties_typeProperties_database')]"
+					},
+					"LS_SnowflakeTable_properties_typeProperties_host": {
+						"value": "[parameters('LS_SnowflakeTable_properties_typeProperties_host')]"
+					},
+					"LS_Snowflake_Parquet_sasUri": {
+						"value": "[parameters('LS_Snowflake_Parquet_sasUri')]"
+					}
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "ADF-end-to-end-project-1-dev_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_SqlServer_password": {
+						"value": "[parameters('LS_SqlServer_password')]"
+					},
+					"LS_SqlServerTable_password": {
+						"value": "[parameters('LS_SqlServerTable_password')]"
+					},
+					"LS_SqlServer_properties_typeProperties_server": {
+						"value": "[parameters('LS_SqlServer_properties_typeProperties_server')]"
+					},
+					"LS_SqlServer_properties_typeProperties_database": {
+						"value": "[parameters('LS_SqlServer_properties_typeProperties_database')]"
+					},
+					"LS_SqlServer_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SqlServer_properties_typeProperties_userName')]"
+					},
+					"LS_SqlServerTable_properties_typeProperties_server": {
+						"value": "[parameters('LS_SqlServerTable_properties_typeProperties_server')]"
+					},
+					"LS_SqlServerTable_properties_typeProperties_database": {
+						"value": "[parameters('LS_SqlServerTable_properties_typeProperties_database')]"
+					},
+					"LS_SqlServerTable_properties_typeProperties_userName": {
+						"value": "[parameters('LS_SqlServerTable_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'ADF-end-to-end-project-1-dev_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "ADF-end-to-end-project-1-dev_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"Tr_sample_csv_properties_PL1_MASTER_parameters_Trigger": {
+						"value": "[parameters('Tr_sample_csv_properties_PL1_MASTER_parameters_Trigger')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'ADF-end-to-end-project-1-dev_ArmTemplate_1')]"
+			]
+		}
+	]
+}

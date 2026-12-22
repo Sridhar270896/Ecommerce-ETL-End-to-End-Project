@@ -1,0 +1,135 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ADF-end-to-end-project-1-dev"
+		},
+		"LS_AzureSqlDB_password": {
+			"value": ""
+		},
+		"LS_AzureSqlTable1_password": {
+			"value": ""
+		},
+		"LS_COPY_CSV_accountKey": {
+			"value": ""
+		},
+		"LS_CPY_CSV_Parquet_accountKey": {
+			"value": ""
+		},
+		"LS_EXCEL_Parquet_accountKey": {
+			"value": ""
+		},
+		"LS_Excel_accountKey": {
+			"value": ""
+		},
+		"LS_JSON_Parquet_accountKey": {
+			"value": ""
+		},
+		"LS_Json1_accountKey": {
+			"value": ""
+		},
+		"LS_REST_Parquet_accountKey": {
+			"value": ""
+		},
+		"LS_SFTP_Parquet_accountKey": {
+			"value": ""
+		},
+		"LS_SFTP_SINK_PARQUET_accountKey": {
+			"value": ""
+		},
+		"LS_SQL_Parquet_accountKey": {
+			"value": ""
+		},
+		"LS_SnowflakeTable_password": {
+			"value": ""
+		},
+		"LS_SqlServer_password": {
+			"value": ""
+		},
+		"LS_SqlServerTable_password": {
+			"value": ""
+		},
+		"LS_AzureSqlDB_properties_typeProperties_server": {
+			"value": "sql-srvr-end-to-end-project-dev.database.windows.net"
+		},
+		"LS_AzureSqlDB_properties_typeProperties_database": {
+			"value": "sql-db-end-to-end-project-dev"
+		},
+		"LS_AzureSqlDB_properties_typeProperties_userName": {
+			"value": "Sridhar2708"
+		},
+		"LS_AzureSqlTable1_properties_typeProperties_server": {
+			"value": "sql-srvr-end-to-end-project-dev.database.windows.net"
+		},
+		"LS_AzureSqlTable1_properties_typeProperties_database": {
+			"value": "sql-db-end-to-end-project-dev"
+		},
+		"LS_AzureSqlTable1_properties_typeProperties_userName": {
+			"value": "Sridhar2708"
+		},
+		"LS_COPY_CSV_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_CPY_CSV_Parquet_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_EXCEL_Parquet_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_Excel_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_JSON_Parquet_properties_typeProperties_url": {
+			"value": "https://adlsendtoendproject.dfs.core.windows.net/"
+		},
+		"LS_Json1_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_REST_Parquet_properties_typeProperties_url": {
+			"value": "https://adlsendtoendproject.dfs.core.windows.net/"
+		},
+		"LS_RestResource_properties_typeProperties_url": {
+			"value": "https://retoolapi.dev/WNDyhS/data"
+		},
+		"LS_SFTP_Parquet_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_SFTP_SINK_PARQUET_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_SQL_Parquet_properties_typeProperties_url": {
+			"value": "https://adlsdevendtoendproject1.dfs.core.windows.net/"
+		},
+		"LS_SnowflakeTable_properties_typeProperties_database": {
+			"value": "DBAZURESNOW"
+		},
+		"LS_SnowflakeTable_properties_typeProperties_host": {
+			"value": "SSAASTS-RL79898.snowflakecomputing.com"
+		},
+		"LS_Snowflake_Parquet_sasUri": {
+			"value": ""
+		},
+		"LS_SqlServer_properties_typeProperties_server": {
+			"value": "SRIDHAR\\SQLEXPRESS01"
+		},
+		"LS_SqlServer_properties_typeProperties_database": {
+			"value": "END_TO_END_PROJECT"
+		},
+		"LS_SqlServer_properties_typeProperties_userName": {
+			"value": "Sridhar2708"
+		},
+		"LS_SqlServerTable_properties_typeProperties_server": {
+			"value": "SRIDHAR\\SQLEXPRESS01"
+		},
+		"LS_SqlServerTable_properties_typeProperties_database": {
+			"value": "END_TO_END_PROJECT"
+		},
+		"LS_SqlServerTable_properties_typeProperties_userName": {
+			"value": "Sridhar2708"
+		},
+		"Tr_sample_csv_properties_PL1_MASTER_parameters_Trigger": {
+			"value": "Tr_sample_csv"
+		}
+	}
+}
